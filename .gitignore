@@ -1,0 +1,7 @@
+target/
+*.log
+*.exc
+*.bak
+/clean.txt
+/site.txt
+/versions.txt
