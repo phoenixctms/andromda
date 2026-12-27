@@ -65,7 +65,7 @@ public class HibernateUtils
      */
     public String getHibernatePackage()
     {
-        return this.isVersion3() || this.isVersion4() ? "org.hibernate" : "net.sf.hibernate";
+        return this.isVersion3OrLater() ? "org.hibernate" : "net.sf.hibernate";
     }
 
     /**
@@ -76,7 +76,7 @@ public class HibernateUtils
      */
     public String getHibernateUserTypePackage()
     {
-        return this.isVersion3() || this.isVersion4() ? this.getHibernatePackage() + ".usertype" : this.getHibernatePackage();
+        return this.isVersion3OrLater() ? this.getHibernatePackage() + ".usertype" : this.getHibernatePackage();
     }
 
     /**
@@ -100,6 +100,16 @@ public class HibernateUtils
     }
 
     /**
+     * Indicates whether or not Hibernate 3 or any later version is enabled.
+     *
+     * @return true/false
+     */
+    public boolean isVersion3OrLater()
+    {
+        return isVersion3OrLater(this.hibernateVersion);
+    }
+
+    /**
      * Indicates whether or not Hibernate 3 is enabled.
      *
      * @return true/false
@@ -107,6 +117,30 @@ public class HibernateUtils
     public boolean isVersion4()
     {
         return isVersion4(this.hibernateVersion);
+    }
+
+    /**
+     * The first number of the given property value: "5" and "5.6" are both 5.
+     *
+     * @param hibernateVersionPropertyValue the value of the property
+     * @return the major version, 0 if there is none
+     */
+    public static int getMajorVersion(String hibernateVersionPropertyValue)
+    {
+        final String major = hibernateVersionPropertyValue == null ? "" : hibernateVersionPropertyValue.trim().split("[^0-9]", 2)[0];
+        return major.length() == 0 ? 0 : Integer.parseInt(major);
+    }
+
+    /**
+     * Indicates whether or not the given property value is version 3 or any later one. Names of packages and classes,
+     * and the values allowed in the mapping files, have stayed as they were in version 3.
+     *
+     * @param hibernateVersionPropertyValue the value of the property
+     * @return true/false
+     */
+    public static boolean isVersion3OrLater(String hibernateVersionPropertyValue)
+    {
+        return getMajorVersion(hibernateVersionPropertyValue) >= 3;
     }
 
     /**

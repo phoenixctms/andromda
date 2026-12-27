@@ -120,7 +120,7 @@ public class $className
      */
     public int getTotalCount()
     {
-#if ($hibernateUtils.version3 || $hibernateUtils.version4)
+#if ($hibernateUtils.version3OrLater)
         int count;
         if (this.search.isUseSqlLimiting())
         {

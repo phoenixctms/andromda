@@ -7,6 +7,7 @@
         <version>3.5-SNAPSHOT</version>
     </parent>
     <artifactId>andromda-hibernate-cartridge</artifactId>
+    <version>3.5-ctsms-1</version>
     <packaging>jar</packaging>
     <name>AndroMDA Hibernate Cartridge</name>
     <description>Produces Hibernate entities optionally services implemented as Session EJB facades.</description>
