@@ -193,7 +193,11 @@ public abstract class HibernateSchemaManagement
         if (executionOutputPath != null)
         {
             // - Hibernate 5 appends to the file, earlier versions overwrite it
-            new File(executionOutputPath).delete();
+            final File outputFile = new File(executionOutputPath);
+            if (outputFile.exists() && !outputFile.delete())
+            {
+                throw new SchemaManagementException("The file '" + executionOutputPath + "' cannot be replaced");
+            }
         }
         final Class executionClass = this.getExecutionClass();
         final Method method = executionClass.getMethod(
