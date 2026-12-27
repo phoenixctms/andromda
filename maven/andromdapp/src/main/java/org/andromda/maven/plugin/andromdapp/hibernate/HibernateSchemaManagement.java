@@ -184,6 +184,12 @@ public abstract class HibernateSchemaManagement
                 hibernateDialect));
         final List<String> argumentList = this.getArguments(options);
         final String[] arguments = argumentList.toArray(new String[argumentList.size()]);
+        final String executionOutputPath = this.getExecutionOuputPath(options);
+        if (executionOutputPath != null)
+        {
+            // - Hibernate 5 appends to the file, earlier versions overwrite it
+            new File(executionOutputPath).delete();
+        }
         final Class executionClass = this.getExecutionClass();
         final Method method = executionClass.getMethod(
                 "main",
@@ -192,7 +198,7 @@ public abstract class HibernateSchemaManagement
             executionClass,
             new Object[] {arguments});
 
-        return this.getExecutionOuputPath(options);
+        return executionOutputPath;
     }
 
     /**

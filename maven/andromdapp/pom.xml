@@ -8,6 +8,7 @@
         <version>3.5-SNAPSHOT</version>
     </parent>
     <artifactId>andromdapp-maven-plugin</artifactId>
+    <version>3.5-ctsms-1</version>
     <packaging>maven-plugin</packaging>
     <name>AndroMDA Application Generator Maven Plugin</name>
     <description>
