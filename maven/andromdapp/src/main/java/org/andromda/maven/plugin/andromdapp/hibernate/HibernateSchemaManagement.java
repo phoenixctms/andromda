@@ -182,6 +182,11 @@ public abstract class HibernateSchemaManagement
             this.getRequiredProperty(
                 options,
                 hibernateDialect));
+        if (this.getExecutionOuputPath(options) != null)
+        {
+            // - only a script is written: Hibernate 5 does not have to look for a connection (and log that there is none)
+            System.setProperty("hibernate.temp.use_jdbc_metadata_defaults", "false");
+        }
         final List<String> argumentList = this.getArguments(options);
         final String[] arguments = argumentList.toArray(new String[argumentList.size()]);
         final String executionOutputPath = this.getExecutionOuputPath(options);
