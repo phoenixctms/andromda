@@ -567,6 +567,9 @@
                         <li>2 - Hibernate 2.x</li>
                         <li>3 - Hibernate 3.x</li>
                         <li>4 - Hibernate 4.x</li>
+                        <li>5 and later - the real version. The mapping files, package names and classes that did not change
+                            since version 3 are right for these, but the templates of the DAO base, the user types and
+                            the application context were written for 3 and 4 and have to be overridden.</li>
                     </ul>
                 </documentation>
             </property>

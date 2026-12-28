@@ -214,7 +214,7 @@ public class $className
     {
         return false;
     }
-#if ($hibernateUtils.version3 || $hibernateUtils.version4)
+#if ($hibernateUtils.version3OrLater)
 
     /**
      * @see ${hibernateUtils.hibernateUserTypePackage}.UserType${esc.hash}replace(Object original, Object target, Object owner)

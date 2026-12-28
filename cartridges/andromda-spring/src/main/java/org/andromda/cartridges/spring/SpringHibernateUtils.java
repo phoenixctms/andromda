@@ -38,7 +38,7 @@ public class SpringHibernateUtils
      */
     public String getBasePackage()
     {
-        return this.isVersion3() || this.isVersion4() ? "org.hibernate" : "net.sf.hibernate";
+        return this.isVersion3OrLater() ? "org.hibernate" : "net.sf.hibernate";
     }
 
     /**
@@ -48,7 +48,7 @@ public class SpringHibernateUtils
      */
     public String getCriterionPackage()
     {
-        return this.getBasePackage() + (this.isVersion3() || this.isVersion4() ? ".criterion" : ".expression");
+        return this.getBasePackage() + (this.isVersion3OrLater() ? ".criterion" : ".expression");
     }
 
     /**
@@ -94,7 +94,7 @@ public class SpringHibernateUtils
      */
     public String getRestrictionClass()
     {
-        return getCriterionPackage() + (this.isVersion3() || this.isVersion4() ? ".Restrictions" : ".Expression");
+        return getCriterionPackage() + (this.isVersion3OrLater() ? ".Restrictions" : ".Expression");
     }
 
     /**
@@ -105,7 +105,18 @@ public class SpringHibernateUtils
      */
     public String getSpringHibernatePackage()
     {
-        return this.isVersion3() ? "org.springframework.orm.hibernate3" : this.isVersion4() ? "org.springframework.orm.hibernate4" : "org.springframework.orm.hibernate";
+        final int majorVersion = getMajorVersion(this.hibernateVersion);
+        if (majorVersion < 3)
+        {
+            return "org.springframework.orm.hibernate";
+        }
+        // Spring 7, the first one for Hibernate 7
+        if (majorVersion >= 7)
+        {
+            return "org.springframework.orm.jpa.hibernate";
+        }
+        // the package for Hibernate 5 is the last one with a number
+        return "org.springframework.orm.hibernate" + Math.min(majorVersion, 5);
     }
 
     /**
@@ -116,7 +127,7 @@ public class SpringHibernateUtils
      */
     public String getEagerFetchMode()
     {
-        return this.isVersion3() || this.isVersion4() ? "JOIN" : "EAGER";
+        return this.isVersion3OrLater() ? "JOIN" : "EAGER";
     }
 
     /**
@@ -126,7 +137,7 @@ public class SpringHibernateUtils
      */
     public String getDisjunctionClassName()
     {
-        return this.getCriterionPackage() + (this.isVersion3() || this.isVersion4() ? ".Restrictions" : ".Expression");
+        return this.getCriterionPackage() + (this.isVersion3OrLater() ? ".Restrictions" : ".Expression");
     }
 
     /**
@@ -150,6 +161,16 @@ public class SpringHibernateUtils
     }
 
     /**
+     * Indicates whether or not version 3 or any later one is currently being used.
+     *
+     * @return true/false
+     */
+    public boolean isVersion3OrLater()
+    {
+        return isVersion3OrLater(this.hibernateVersion);
+    }
+
+    /**
      * Indicates whether or not version 4 is the one that is currently being used.
      *
      * @return true/false
@@ -157,6 +178,30 @@ public class SpringHibernateUtils
     public boolean isVersion4()
     {
         return isVersion4(hibernateVersion);
+    }
+
+    /**
+     * The first number of the given property value: "5" and "5.6" are both 5.
+     *
+     * @param hibernateVersionPropertyValue the value of the property
+     * @return the major version, 0 if there is none
+     */
+    public static int getMajorVersion(String hibernateVersionPropertyValue)
+    {
+        final String major = hibernateVersionPropertyValue == null ? "" : hibernateVersionPropertyValue.trim().split("[^0-9]", 2)[0];
+        return major.length() == 0 ? 0 : Integer.parseInt(major);
+    }
+
+    /**
+     * Indicates whether or not the given property value is version 3 or any later one. Names of packages and classes,
+     * and the values allowed in the mapping files, have stayed as they were in version 3.
+     *
+     * @param hibernateVersionPropertyValue the value of the property
+     * @return true/false
+     */
+    public static boolean isVersion3OrLater(String hibernateVersionPropertyValue)
+    {
+        return getMajorVersion(hibernateVersionPropertyValue) >= 3;
     }
 
     /**

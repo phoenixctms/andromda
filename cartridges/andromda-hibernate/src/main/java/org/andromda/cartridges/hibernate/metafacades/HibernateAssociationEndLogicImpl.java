@@ -338,7 +338,7 @@ public class HibernateAssociationEndLogicImpl
                 {
                     inverse=false;
                 }
-                if (inverse && this.isBidirectionalOrderedListChild() && (this.isVersion3() || this.isVersion4()))
+                if (inverse && this.isBidirectionalOrderedListChild() && this.isVersion3OrLater())
                 { // A special case - when using ver 3 of hibernate for a bi-dir
                   // ordered list, "inverse" should be set to FALSE, rather than
                   // the usual TRUE. See http://www.hibernate.org/193.html
@@ -375,8 +375,7 @@ public class HibernateAssociationEndLogicImpl
         String outerValue = StringUtils.trimToEmpty(String.valueOf(value));
         String version = (String)this.getConfiguredProperty(HibernateGlobals.HIBERNATE_VERSION);
 
-        if (StringUtils.isBlank(version) || version.startsWith(HibernateGlobals.HIBERNATE_VERSION_3)
-            || version.startsWith(HibernateGlobals.HIBERNATE_VERSION_4))
+        if (StringUtils.isBlank(version) || HibernateUtils.isVersion3OrLater(version))
         {
             outerValue =
                 (outerValue.equals(HIBERNATE_OUTER_JOIN_AUTO) || outerValue.equals(HIBERNATE_OUTER_JOIN_YES))
@@ -767,14 +766,9 @@ public class HibernateAssociationEndLogicImpl
             NameMasker.UPPERCAMELCASE);
     }
 
-    private boolean isVersion3()
+    private boolean isVersion3OrLater()
     {
-        return HibernateUtils.isVersion3((String)this.getConfiguredProperty(HibernateGlobals.HIBERNATE_VERSION));
-    }
-
-    private boolean isVersion4()
-    {
-        return HibernateUtils.isVersion4((String)this.getConfiguredProperty(HibernateGlobals.HIBERNATE_VERSION));
+        return HibernateUtils.isVersion3OrLater((String)this.getConfiguredProperty(HibernateGlobals.HIBERNATE_VERSION));
     }
 
     private boolean isXMLPersistenceActive()

@@ -58,7 +58,7 @@
         <dependency>
             <groupId>org.andromda.maven.plugins</groupId>
             <artifactId>andromdapp-maven-plugin</artifactId>
-            <version>${andromda.version}</version>
+            <version>3.5-ctsms-1</version>
         </dependency>
         <dependency>
             <groupId>org.andromda.maven.plugins</groupId>
@@ -205,7 +205,7 @@
         <dependency>
             <groupId>org.andromda.cartridges</groupId>
             <artifactId>andromda-hibernate-cartridge</artifactId>
-            <version>${andromda.version}</version>
+            <version>3.5-ctsms-1</version>
         </dependency>
         <dependency>
             <groupId>org.andromda.cartridges</groupId>
@@ -235,7 +235,7 @@
         <dependency>
             <groupId>org.andromda.cartridges</groupId>
             <artifactId>andromda-spring-cartridge</artifactId>
-            <version>${andromda.version}</version>
+            <version>3.5-ctsms-1</version>
         </dependency>
         <dependency>
             <groupId>org.andromda.cartridges</groupId>
